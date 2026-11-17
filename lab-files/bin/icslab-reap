@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# ICS LAB: ログインしていない演習用ユーザーの、残ったプロセスと一時領域のファイルを片付ける。
+# setup-lab.sh が /opt/icslab/bin/ に置き、icslab-reap.timer が定期的に実行する。
+set -u
+STATE=/opt/icslab/users.tsv
+[[ -f $STATE ]] || exit 0
+
+while IFS=$'\t' read -r id _; do
+  [[ $id =~ ^[a-z0-9]{3,16}$ ]] || continue
+  user=lab_$id
+  id "$user" >/dev/null 2>&1 || continue
+  # ログイン中(端末の記録がある、または SSH の接続のプロセスがある)なら、何もしない
+  if who 2>/dev/null | awk '{print $1}' | grep -qx "$user"; then continue; fi
+  if pgrep -u "$user" -f 'sshd' >/dev/null 2>&1; then continue; fi
+  pkill -KILL -u "$user" >/dev/null 2>&1 || true
+  for dir in /tmp /var/tmp /dev/shm; do
+    [[ -d $dir ]] || continue
+    find "$dir" -xdev -mindepth 1 -user "$user" -delete 2>/dev/null || true
+  done
+done <"$STATE"
+exit 0

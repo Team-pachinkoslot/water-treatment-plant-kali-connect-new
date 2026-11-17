@@ -1,0 +1,10 @@
+services:
+  app:
+    build:
+      context: .
+    ports:
+      - "3000:3000"
+    environment:
+      LAB_RUNTIME_MODE: ${LAB_RUNTIME_MODE:-simulator}
+      AQUA_SESSION_KEY: ${AQUA_SESSION_KEY:-}
+      AQUA_SESSION_KEY_PREVIOUS: ${AQUA_SESSION_KEY_PREVIOUS:-}

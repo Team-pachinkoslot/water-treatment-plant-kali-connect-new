@@ -1,0 +1,27 @@
+# ICS LAB: 演習用の静的なページ(/opt/icslab/www)を、Kali の中だけ(127.0.0.1:8080)で配信する。
+# setup-lab.sh が /etc/systemd/system/ に置く。外部から届く待ち受けは作らない。
+[Unit]
+Description=ICS LAB static training pages (127.0.0.1:8080 only)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory /opt/icslab/www
+# 権限を絞った一時ユーザーで動かし、ファイルの書き込み・ループバック以外の通信をさせない
+DynamicUser=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

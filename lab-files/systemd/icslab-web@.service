@@ -1,0 +1,31 @@
+# ICS LAB: ユーザーごとの演習用ページ(/opt/icslab/users/<id>/www)を、Kali の中だけ(127.0.0.1)で配信する。
+# setup-lab.sh が /etc/systemd/system/ に置く。ポートは /opt/icslab/web/<id>.env の PORT。
+# 利用者は http://aqua.lab.test:8080/ に接続する。接続元のユーザーごとに、nftables がこのポートへ振り分ける。
+# 外部から届く待ち受けは作らない。
+[Unit]
+Description=ICS LAB training pages for %i (127.0.0.1 only)
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/opt/icslab/web/%i.env
+ExecStart=/usr/bin/python3 -m http.server ${PORT} --bind 127.0.0.1 --directory /opt/icslab/users/%i/www
+# ページの元ファイルを読めるのは、この専用ユーザーだけ(演習用ユーザーは、ファイルとしては読めない)
+User=icslab-web
+Group=icslab-web
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

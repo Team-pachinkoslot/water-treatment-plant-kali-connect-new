@@ -1,0 +1,4 @@
+{"timestamp": "2026-11-02T14:10:00Z", "model_cl_mgl": 0.48, "display_cl_mgl": 0.72, "flow_lpm": 1180, "input_feed": "normal", "mode": "safe_mode"}
+{"timestamp": "2026-11-02T14:11:00Z", "model_cl_mgl": 0.57, "display_cl_mgl": 0.60, "flow_lpm": 1182, "input_feed": "normal", "mode": "safe_mode"}
+{"timestamp": "2026-11-02T14:12:00Z", "model_cl_mgl": 0.60, "display_cl_mgl": 0.62, "flow_lpm": 1181, "input_feed": "normal", "mode": "safe_mode"}
+{"timestamp": "2026-11-02T14:13:00Z", "model_cl_mgl": 0.61, "display_cl_mgl": 0.63, "flow_lpm": 1179, "input_feed": "normal", "mode": "safe_mode"}

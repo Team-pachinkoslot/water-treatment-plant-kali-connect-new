@@ -1,0 +1,19 @@
+{
+  "name": "ics-lab-terminal-relay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ブラウザ(xterm.js)と演習用Kaliのシェル(SSH)を中継するローカル専用サーバー。Next.jsのビルド・デプロイには含めない。",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --test-timeout=60000 test/relay.integration.mjs test/relay.auth.integration.mjs"
+  },
+  "dependencies": {
+    "ssh2": "1.17.0",
+    "ws": "8.22.1"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+  }
+}

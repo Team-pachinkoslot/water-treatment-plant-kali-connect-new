@@ -1,0 +1,18 @@
+# ICS LAB: 演習用ユーザーの通信の制限(nftables)を、起動のたびに読み込む。
+# ルールは /etc/icslab/icslab.nft(setup-lab.sh が、ユーザーの一覧から作る)。
+# 演習用ユーザーが始める通信は、ループバック宛て以外をすべて破棄する。
+[Unit]
+Description=ICS LAB egress restriction for lab users (nftables)
+Before=ssh.service sshd.service
+ConditionPathExists=/etc/icslab/icslab.nft
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/icslab/icslab.nft
+ExecReload=/usr/sbin/nft -f /etc/icslab/icslab.nft
+ExecStop=-/usr/sbin/nft delete table inet icslab
+ExecStop=-/usr/sbin/nft delete table ip icslab_nat
+
+[Install]
+WantedBy=multi-user.target

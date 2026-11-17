@@ -1,0 +1,42 @@
+{
+  "name": "ics-lab-aqua",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/prepare-session-key.mjs && next dev --hostname 127.0.0.1",
+    "build": "node scripts/prepare-session-key.mjs && next build",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:simulator": "LAB_RUNTIME_MODE=simulator npm run dev",
+    "start:simulator": "LAB_RUNTIME_MODE=simulator next start --hostname 127.0.0.1",
+    "test:smoke": "node scripts/smoke-simulator.mjs",
+    "relay": "node --env-file-if-exists=.env.local tools/terminal-relay/server.mjs",
+    "relay:install": "npm ci --prefix tools/terminal-relay --no-audit --no-fund",
+    "relay:test": "npm test --prefix tools/terminal-relay",
+    "dev:live": "node scripts/dev-live.mjs",
+    "user:hash": "node scripts/user-hash.mjs",
+    "lab:flags": "node --env-file-if-exists=.env.local scripts/lab-flags.mjs"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "lucide-react": "^0.468.0",
+    "next": "16.4.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.4.3",
+    "typescript": "^5.9.0",
+    "vitest": "^5.0.5"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+  }
+}

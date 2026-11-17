@@ -1,0 +1,15 @@
+{
+  "trainingOnly": true,
+  "target": "aqua.lab.test (ブラウザ内教材・接続先ではありません)",
+  "services": [
+    {
+      "port": 22,
+      "name": "SSH"
+    },
+    {
+      "port": 8080,
+      "name": "HTTP"
+    }
+  ],
+  "flag": "[実機にはFLAGを置いていません。模擬ターミナルで同じコマンドを実行すると表示されます]"
+}

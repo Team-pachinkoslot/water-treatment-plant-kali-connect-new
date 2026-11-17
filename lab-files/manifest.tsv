@@ -1,0 +1,17 @@
+# ICS LAB 演習用ファイルの配置台帳(setup-lab.sh / reset-lab.sh / remove-lab.sh が読む)。区切りはタブ。
+# 種類	Kaliのパス	権限	所有者	グループ	lab-files/からの元ファイル	区分(files: 常に配置 / web: --no-web のとき配置しない)
+# 権限・所有者は、模擬ターミナルの ls -l の表示に合わせる(README.txt と aqua-access.log は -r--r--r-- aquareader、casefiles は dr-xr-xr-x aquareader)。
+dir	/home/aquareader	0555	aquareader	aquareader	-	files
+dir	/home/aquareader/casefiles	0555	aquareader	aquareader	-	files
+file	/home/aquareader/casefiles/README.txt	0444	aquareader	aquareader	files/home/aquareader/casefiles/README.txt	files
+dir	/srv/aqua-lab	0755	root	root	-	files
+dir	/srv/aqua-lab/readonly	0555	root	root	-	files
+dir	/srv/aqua-lab/readonly/logs	0555	root	root	-	files
+file	/srv/aqua-lab/readonly/logs/aqua-access.log	0444	aquareader	aquareader	files/srv/aqua-lab/readonly/logs/aqua-access.log	files
+dir	/opt/icslab/www	0555	root	root	-	web
+dir	/opt/icslab/www/training	0555	root	root	-	web
+dir	/opt/icslab/www/public	0555	root	root	-	web
+file	/opt/icslab/www/index.html	0444	root	root	files/opt/icslab/www/index.html	web
+file	/opt/icslab/www/training/discovery	0444	root	root	files/opt/icslab/www/training/discovery	web
+file	/opt/icslab/www/training/inspection	0444	root	root	files/opt/icslab/www/training/inspection	web
+file	/opt/icslab/www/public/maintenance-note.txt	0444	root	root	files/opt/icslab/www/public/maintenance-note.txt	web

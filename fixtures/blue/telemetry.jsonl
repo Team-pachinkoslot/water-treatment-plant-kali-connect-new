@@ -1,0 +1,7 @@
+{"timestamp": "2026-11-02T14:00:00Z", "model_cl_mgl": 0.62, "display_cl_mgl": 0.63, "flow_lpm": 1180, "input_feed": "normal", "mode": "normal"}
+{"timestamp": "2026-11-02T14:01:00Z", "model_cl_mgl": 0.61, "display_cl_mgl": 0.84, "flow_lpm": 1185, "input_feed": "untrusted", "mode": "normal"}
+{"timestamp": "2026-11-02T14:02:00Z", "model_cl_mgl": 0.60, "display_cl_mgl": 0.63, "flow_lpm": 1176, "input_feed": "normal", "mode": "normal"}
+{"timestamp": "2026-11-02T14:03:00Z", "model_cl_mgl": 0.52, "display_cl_mgl": 0.78, "flow_lpm": 1182, "input_feed": "untrusted", "mode": "normal"}
+{"timestamp": "2026-11-02T14:04:00Z", "model_cl_mgl": 0.41, "display_cl_mgl": 0.80, "flow_lpm": 1179, "input_feed": "untrusted", "mode": "normal"}
+{"timestamp": "2026-11-02T14:05:00Z", "model_cl_mgl": 0.33, "display_cl_mgl": 0.81, "flow_lpm": 1181, "input_feed": "untrusted", "mode": "normal"}
+{"timestamp": "2026-11-02T14:06:00Z", "model_cl_mgl": 0.30, "display_cl_mgl": 0.82, "flow_lpm": 1177, "input_feed": "untrusted", "mode": "normal"}

@@ -1,0 +1,11 @@
+# ICS LAB: icslab-reap.service を、2分ごとに実行する。
+[Unit]
+Description=ICS LAB periodic cleanup of leftover processes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,7 @@
+# ICS LAB: 切断後に残った演習用ユーザーのプロセスと、一時領域のファイルを片付ける。
+[Unit]
+Description=ICS LAB cleanup of processes left after disconnect
+
+[Service]
+Type=oneshot
+ExecStart=/opt/icslab/bin/icslab-reap

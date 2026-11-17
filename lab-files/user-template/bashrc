@@ -1,0 +1,10 @@
+# ICS LAB 演習用アカウントの設定(読み取り専用。setup-lab.sh が配置する)
+case $- in
+  *i*) ;;
+  *) return ;;
+esac
+PS1='\u@ics-kali:\w\$ '
+alias ls='ls --color=auto'
+alias ll='ls -l'
+# ホームには書き込めないので、コマンドの履歴はファイルに残さない
+unset HISTFILE

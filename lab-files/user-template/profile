@@ -1,0 +1,4 @@
+# ICS LAB 演習用アカウントの設定(読み取り専用。setup-lab.sh が配置する)
+if [ -n "${BASH_VERSION:-}" ] && [ -f "$HOME/.bashrc" ]; then
+  . "$HOME/.bashrc"
+fi
